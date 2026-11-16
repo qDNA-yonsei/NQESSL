@@ -2,7 +2,7 @@
 
 Code for the paper *Neural Quantum Embedded Self-supervised Learning* (Lee, Park and Park).
 
-NQESSL maps an encoder output y = π·sigmoid(g(x)) to a quantum state and trains the encoder with an NT-Xent loss in which the state fidelity replaces cosine similarity. For evaluation, the frozen states are read out through local Pauli expectations and a linear probe is trained on them. All quantum quantities are computed exactly in PyTorch (closed forms, state vectors, ring transfer matrices); PennyLane is used only for start-up consistency checks and the original QSSL circuit.
+NQESSL maps an encoder output y = π·sigmoid(g(x)) to a quantum state and trains the encoder with an NT-Xent loss in which the state fidelity replaces cosine similarity. For evaluation, the frozen states are read out through local Pauli expectations and a linear probe is trained on them.
 
 ## Setup
 
@@ -10,8 +10,8 @@ NQESSL maps an encoder output y = π·sigmoid(g(x)) to a quantum state and train
 pip install -r requirements.txt
 ```
 
-- Tested with Python 3.11 on CUDA 12 GPUs (A6000, RTX PRO 5000). Every run fits on one GPU; ZZ order-three readouts at d = 64 need about 40 GB of host RAM.
-- Datasets go in `./data`. CIFAR-10, CIFAR-100 and STL-10 are downloaded the first time a training script in `common/` runs; the `t2*.py` pipelines and the analysis scripts never download.
+- Tested with Python 3.11 on CUDA 12 GPUs (A6000, RTX PRO 5000). Every run fits on one GPU.
+- Datasets go in `./data`. CIFAR-10, CIFAR-100 and STL-10 are downloaded the first time a training script in `common/` runs
 
 ## Layout
 
@@ -29,11 +29,7 @@ appB_long_pretraining/      Figure 5
 appI_noise/                 Tables 22, 23
 ```
 
-Each folder holds the code and the driver script (`*.sh`) of its tables. Modules import each other across folders, so to run a Python file by hand, first set:
-
-```bash
-export PYTHONPATH=$(printf '%s:' $PWD/common $PWD/sec* $PWD/app*)
-```
+Each folder holds the code and the driver script (`*.sh`) of its tables. 
 
 ## Running
 
@@ -51,7 +47,7 @@ grep -h MULTIRESULT logs/table3/eval/0-9/*.log
 | `PY`, `NUM_WORKERS` | Python interpreter, data-loader workers |
 | `SMOKE=1` | Quick test of the `t2*.py` cells (1 epoch on 256 images), written to `runs_smoke/` |
 
-**Two implementations.** Most cells use the modules in `common/` and write to `ckpt/`, `logs/` and `results/`. Some cells were produced by single-file pipelines (`t2s.py`, `t2z.py`, `t2z16.py`, `t2stl.py`, `t2k.py`, `t2n.py`) that pretrain, evaluate and write to `runs/<group>/`. The two differ in convolution initialisation (PyTorch default vs Kaiming-normal) and so give slightly different numbers; each driver reruns every cell with the code that produced it.
+**Two implementations.** Most cells use the modules in `common/` and write to `ckpt/`, `logs/` and `results/`. Some cells were produced by single-file pipelines (`t2s.py`, `t2z.py`, `t2z16.py`, `t2stl.py`, `t2k.py`, `t2n.py`) that pretrain, evaluate and write to `runs/<group>/`. 
 
 ## Protocol
 
