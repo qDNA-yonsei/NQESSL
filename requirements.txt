@@ -1,0 +1,7 @@
+# Versions used for the paper (Python 3.11)
+torch==2.9.1
+torchvision==0.24.1
+numpy==2.2.6
+pennylane==0.44.1   # start-up consistency checks and the original QSSL circuit
+scipy==1.16.3       # src/kernel_shrink.py
+matplotlib==3.10.8  # src/plot_hist_q_v2.py (Figures 4 and 6)
