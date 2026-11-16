@@ -1,0 +1,53 @@
+# Classical-kernel cells of Tables 6, 7 and 13-21: the configuration selected on validation for each (encoder, dataset, d, kernel).
+# Columns: encoder dataset d method tau. method = rbf_g<gamma> | rff_g<gamma> | poly_p<degree>, suffix _nosig = kernel on the
+# raw encoder output (no pi * sigmoid). Selection grid: gamma 0.05 / 0.25 / 1 (RBF, RFF), sigmoid or not, tau 0.05 / 0.1 / 0.2 plus
+# edge steps on the ladder 0.002, 0.005, 0.01, 0.02, ..., 1; validation accuracy picks tau.
+# Each line's 5-seed best test (mean +- population std) is the paper's number, given after the '#'.
+resnet18 c10_09 8  poly_p2_nosig    0.5   # 64.06 +- 0.45
+resnet18 c10_09 8  poly_p3_nosig    0.2   # 63.93 +- 0.43
+resnet18 c10_09 8  rbf_g0.05_nosig  0.2   # 65.42 +- 0.34
+resnet18 c10_09 8  rff_g0.05_nosig  0.2   # 63.98 +- 0.38
+resnet18 c100   8  poly_p2_nosig    0.5   # 20.50 +- 0.43
+resnet18 c100   8  poly_p3_nosig    0.2   # 22.84 +- 0.30
+resnet18 c100   8  rbf_g0.05_nosig  0.2   # 24.38 +- 0.29
+resnet18 c100   8  rff_g0.05_nosig  0.2   # 23.68 +- 0.74
+resnet18 stl10  8  poly_p2_nosig    0.5   # 66.21 +- 0.30
+resnet18 stl10  8  poly_p3_nosig    0.2   # 67.45 +- 0.30
+resnet18 stl10  8  rbf_g0.25_nosig  0.2   # 70.14 +- 0.39
+resnet18 stl10  8  rff_g0.05_nosig  0.2   # 69.95 +- 0.20
+resnet18 c10_09 16 poly_p2_nosig    0.2   # 68.14 +- 0.47
+resnet18 c10_09 16 poly_p3          0.2   # 66.97 +- 0.34
+resnet18 c10_09 16 rbf_g0.25_nosig  0.2   # 67.01 +- 0.46
+resnet18 c10_09 16 rff_g0.05_nosig  0.2   # 66.66 +- 0.46
+resnet18 c100   16 poly_p2_nosig    0.1   # 31.43 +- 0.31
+resnet18 c100   16 poly_p3          0.1   # 28.88 +- 0.18
+resnet18 c100   16 rbf_g0.05_nosig  0.1   # 32.16 +- 0.39
+resnet18 c100   16 rff_g0.05_nosig  0.02  # 32.42 +- 0.31
+resnet18 stl10  16 poly_p2_nosig    0.2   # 70.32 +- 0.24
+resnet18 stl10  16 poly_p3          0.2   # 70.65 +- 0.43
+resnet18 stl10  16 rbf_g0.25_nosig  0.1   # 71.21 +- 0.29
+resnet18 stl10  16 rff_g0.05_nosig  0.2   # 72.05 +- 0.32
+simplecnn c10_09 8  poly_p2_nosig   0.2   # 53.35 +- 0.35
+simplecnn c10_09 8  poly_p3_nosig   0.1   # 53.76 +- 0.39
+simplecnn c10_09 8  rbf_g0.25       0.05  # 53.40 +- 0.49
+simplecnn c10_09 8  rff_g0.25       0.05  # 53.33 +- 0.27
+simplecnn c100   8  poly_p2_nosig   0.2   # 19.87 +- 0.11
+simplecnn c100   8  poly_p3_nosig   0.1   # 20.58 +- 0.20
+simplecnn c100   8  rbf_g1          0.05  # 20.67 +- 0.40
+simplecnn c100   8  rff_g0.25       0.05  # 20.58 +- 0.27
+simplecnn stl10  8  poly_p2_nosig   0.1   # 53.35 +- 0.51
+simplecnn stl10  8  poly_p3_nosig   0.05  # 53.45 +- 0.33
+simplecnn stl10  8  rbf_g0.05_nosig 0.02  # 54.14 +- 0.54
+simplecnn stl10  8  rff_g0.25       0.05  # 55.66 +- 0.18
+simplecnn c10_09 16 poly_p2_nosig   0.05  # 58.36 +- 0.58
+simplecnn c10_09 16 poly_p3_nosig   0.1   # 60.59 +- 0.52
+simplecnn c10_09 16 rbf_g0.05_nosig 0.1   # 58.93 +- 0.42
+simplecnn c10_09 16 rff_g0.05_nosig 0.05  # 58.98 +- 0.22
+simplecnn c100   16 poly_p2_nosig   0.1   # 28.24 +- 0.39
+simplecnn c100   16 poly_p3_nosig   0.1   # 29.82 +- 0.20
+simplecnn c100   16 rbf_g0.05_nosig 0.02  # 28.87 +- 0.25
+simplecnn c100   16 rff_g0.05       0.02  # 28.82 +- 0.52
+simplecnn stl10  16 poly_p2_nosig   0.2   # 58.29 +- 0.18
+simplecnn stl10  16 poly_p3_nosig   0.05  # 59.66 +- 0.70
+simplecnn stl10  16 rbf_g1          0.02  # 60.21 +- 0.36
+simplecnn stl10  16 rff_g1_nosig    0.02  # 59.92 +- 0.27
