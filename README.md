@@ -52,7 +52,7 @@ grep -h MULTIRESULT logs/table3/eval/0-9/*.log
 ## Protocol
 
 - **Pretraining:** ResNet-18 or the lightweight CNN (`common/simple_encoder.py`) → Linear(·, d). NT-Xent, Adam (lr 1e-3, weight decay 1e-6), batch 32, 100 epochs, augmentation as in Appendix A, labels unused.
-- **Linear evaluation:** the labelled training set is split 90/10 (stratified, seed 0). A linear probe is trained on the 90% for 100 epochs: Adam (lr 1e-3, weight decay 1e-6), batch 256, lr × 0.1 after epochs 60 and 80.
+- **Linear evaluation:** the labelled training set is split 90/10. A linear probe is trained on the 90% for 100 epochs: Adam (lr 1e-3, weight decay 1e-6), batch 256, lr × 0.1 after epochs 60 and 80.
 - **Selection:** τ is chosen per cell by validation accuracy; test accuracy is never used for selection. The drivers hard-code the selected τ.
 - **Reported number:** best test accuracy over the probe epochs, mean ± std over seeds 0–4.
 
