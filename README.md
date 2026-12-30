@@ -74,15 +74,3 @@ grep -h MULTIRESULT logs/table3/eval/0-9/*.log
 | Tables 22, 23 | `appI_noise/appendixI_noisy.sh` | Noisy ZZ, ℓ = 3, d = 8 |
 | Figures 4, 6 | `sec5.3_similarity/figures4_6_similarity.sh` | d = 8, CIFAR-10, τ 0.1, seed 0; trains every encoder it plots |
 | Figure 5 | `appB_long_pretraining/fig5_long_pretraining.sh` | 1,000 epochs, older full-training-set probe; plotting code not included |
-
-Each driver's header gives its τ values, readouts and outputs.
-
-## Classical kernels (Section 4.6)
-
-`classical_kernels.py --encoder resnet18|simplecnn`. All kernels satisfy k(y, y) = 1:
-
-- **RBF:** exp(−γ‖y − y′‖²); probe on 2d² random Fourier features.
-- **RFF:** cosine of 2d² fixed random Fourier features (w ~ N(0, 2γI), b ~ U[0, 2π], drawn with the run seed); probe on the same features.
-- **Poly-p:** normalised inhomogeneous polynomial kernel of u = (y − π/2)/√d; probe on its exact C(d + p, p) feature map.
-
-The configuration (γ ∈ {0.05, 0.25, 1}, with or without π·sigmoid, τ) is chosen on validation accuracy. `sec4.6_classical_kernels/kernel_cells.txt` lists the selected configuration of each cell; the driver reruns only those, not the grid search.
